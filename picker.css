@@ -1,0 +1,14 @@
+body{margin:0;background:#080b16;color:#f8fafc;font:16px/1.6 system-ui,sans-serif}a{color:#b9a4f7;text-decoration:none}.wrap{max-width:900px;margin:auto;padding:24px}.brand{font-size:20px;font-weight:850;background:linear-gradient(90deg,#a78bfa,#f0abfc);background-clip:text;color:transparent}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em}label{display:block;margin:14px 0 6px;color:#aab6d0;font-size:14px}input{width:100%;padding:11px;border-radius:9px;border:1px solid #26324d;background:#0e1528;color:#fff;box-sizing:border-box}button{margin-top:18px;padding:12px 20px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:750;cursor:pointer}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{padding:9px;border-bottom:1px solid #26324d;text-align:left;font-size:15px}.lo{color:#34d399}.hi{color:#f87171}.net{border-top:1px solid #26324d;margin-top:50px;padding-top:26px;color:#aab6d0}.net li{margin:6px 0}
+/* Keep the original calculator layout and expose keyboard focus. */
+:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}
+#languages{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}
+#languages a[aria-current]{font-weight:800;text-decoration:underline}
+a:hover{text-decoration:underline}
+h1{line-height:1.18}
+.table-scroll{max-width:100%;overflow-x:auto}
+.muted{color:#aab6d0}
+#summary strong{color:#f0abfc}
+.app-footer{padding:40px 6vw;border-top:1px solid #1c2540;text-align:center}
+.app-footer h2,.app-footer a{color:#4da6ff}
+.app-footer h2{font-size:1.2rem}
+@media(max-width:480px){th,td{padding:6px;font-size:.85rem;overflow-wrap:anywhere}.wrap{padding:18px}}

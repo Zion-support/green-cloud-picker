@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { file, locales } from '../scripts/render.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const home = 'https://ziontechgroup.com/green-cloud-picker/';
+const langs = Object.keys(locales);
+const href = lang => home + (lang === 'en' ? '' : file(lang));
+const baselineHrefs = ["https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com/ai-vendor-comparator/","https://ziontechgroup.com/token-context-calculator/","https://ziontechgroup.com/llm-cost-optimizer/","https://ziontechgroup.com/slo-calculator/","https://ziontechgroup.com/postmortem-generator/","https://ziontechgroup.com/rto-rpo-planner/","https://edge-ai.ziontechgroup.com","https://quantum.ziontechgroup.com","https://ziontechgroup.com/cloud-services/","https://ziontechgroup.com/zion-ai-quote-builder/","https://ziontechgroup.com/zion-ai-ticket-triage/","https://ziontechgroup.com/zion-ai-spare-parts-matcher/","https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/","https://ziontechgroup.com/zion-ai-rma-tracker/","https://ziontechgroup.com/zion-ai-agent-marketplace/","https://ziontechgroup.com/zion-app-network/","https://ziontechgroup.com/en/plans/","https://ziontechgroup.com/discovery/","https://ziontechgroup.com/"];
+const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
+for (const lang of langs) assets.set(file(lang),'text/html');
+const localFiles = new Map([...assets].map(([f,type]) => [f,{
+  type, body:readFileSync(new URL('../'+f,import.meta.url),'utf8'),
+}]));
+const widths = [360,1280];
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
+try {
+  for (const width of widths) for (const [i,lang] of langs.entries()) {
+    const ctx = await browser.newContext({viewport:{width,height:720}});
+    const foreign = [];
+    await ctx.route('**/*', route => {
+      const req = route.request(); const url = req.url();
+      const details = url.startsWith(home) && localFiles.get(url.slice(home.length) || 'index.html');
+      if (!details || req.method() !== 'GET') { foreign.push(url); return route.abort(); }
+      return route.fulfill({contentType:details.type+';charset=utf-8',body:details.body});
+    });
+    try {
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      const c = locales[lang];
+      const response = await page.goto(href(lang));
+      assert.equal(response?.status(),200);
+      assert.equal(await page.title(),c.title+' | Zion Tech Group');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),href(lang));
+      assert.equal(await page.locator('head [hreflang]').count(),6);
+      assert.equal(await page.getByRole('navigation',{name:c.languages}).locator('[aria-current=page]').getAttribute('lang'),lang);
+      assert.deepEqual(await page.locator('a:not(#languages a)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),baselineHrefs);
+      const next = langs[(i+1)%langs.length];
+      for (let tab=0;tab<2+(i+1)%langs.length;tab++) await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('lang'),next);
+      assert.equal(await page.locator(':focus').evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+      const moved = page.waitForURL(href(next));
+      await page.keyboard.press('Enter'); await moved;
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      assert.equal(await page.goBack().then(r=>r?.status()),200);
+      assert.equal(page.url(),href(lang));
+      assert.deepEqual(await page.getByRole('spinbutton').evaluateAll(nodes=>nodes.map(e=>e.value)),['3','730','1.2']);
+      for (const label of [c.power,c.hours,c.pue]) assert.equal(await page.getByRole('spinbutton',{name:label,exact:true}).count(),1);
+      assert.equal(await page.locator('#table-result').isVisible(),false);
+      // Focus the labeled PUE field, then reach the adjacent comparison control by Tab.
+      await page.getByRole('spinbutton',{name:c.pue,exact:true}).focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').innerText(),c.compare);
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'compare');
+      const summary = page.getByRole('status');
+      assert.match(await summary.innerText(), /1695/);
+      assert.ok((await summary.innerText()).includes(c.difference));
+      assert.ok((await summary.innerText()).includes(c.unit));
+      assert.deepEqual(await page.getByRole('columnheader').allTextContents(),[c.region,c.intensity,c.monthly]);
+      const rows = page.locator('#region-rows tr');
+      assert.equal(await rows.count(),11);
+      assert.match(await rows.first().innerText(), /eu-north-1\s+25\s+66 kg/);
+      assert.match(await rows.last().innerText(), /ap-south-1\s+670\s+1761 kg/);
+      await page.locator('#kw').fill('5.5');
+      await page.locator('#h').fill('100');
+      await page.locator('#pue').fill('1.4');
+      await page.getByRole('button',{name:c.compare}).press('Space');
+      assert.match(await summary.innerText(), /497/);
+      assert.match(await rows.last().innerText(), /516 kg/);
+      await page.locator('#kw').fill('');
+      await page.getByRole('button',{name:c.compare}).press('Enter');
+      assert.match(await summary.innerText(), /: 0 /);
+      assert.equal(await page.locator('#model-note').innerText(),c.note);
+      assert.equal(await page.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
+      assert.deepEqual(foreign,[]);
+      assert.deepEqual(errors,[]);
+      console.log('ok',lang,width);
+    } finally { await ctx.close(); }
+  }
+} finally { await browser.close(); }
