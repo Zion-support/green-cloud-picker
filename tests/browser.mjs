@@ -8,10 +8,10 @@ const home = 'https://ziontechgroup.com/green-cloud-picker/';
 const langs = Object.keys(locales);
 const href = lang => home + (lang === 'en' ? '' : file(lang));
 const baselineHrefs = ["https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com/ai-vendor-comparator/","https://ziontechgroup.com/token-context-calculator/","https://ziontechgroup.com/llm-cost-optimizer/","https://ziontechgroup.com/slo-calculator/","https://ziontechgroup.com/postmortem-generator/","https://ziontechgroup.com/rto-rpo-planner/","https://edge-ai.ziontechgroup.com","https://quantum.ziontechgroup.com","https://ziontechgroup.com/cloud-services/","https://ziontechgroup.com/zion-ai-quote-builder/","https://ziontechgroup.com/zion-ai-ticket-triage/","https://ziontechgroup.com/zion-ai-spare-parts-matcher/","https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/","https://ziontechgroup.com/zion-ai-rma-tracker/","https://ziontechgroup.com/zion-ai-agent-marketplace/","https://ziontechgroup.com/zion-app-network/","https://ziontechgroup.com/en/plans/","https://ziontechgroup.com/discovery/","https://ziontechgroup.com/"];
-const roots = ['https://ziontechgroup.com/rto-rpo-planner/','https://ziontechgroup.com/cloud-cost-estimator/'];
-const ids = ['planner-title','estimator-title'];
+const roots = ['https://ziontechgroup.com/rto-rpo-planner/','https://ziontechgroup.com/cloud-cost-estimator/','https://ziontechgroup.com/energy-usage-optimizer/'];
+const ids = ['planner-title','estimator-title','energy-title'];
 const publicFiles = {en:'','pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
-const destination = (i,lang) => roots[i] + (lang==='en' ? '' : publicFiles[lang] + '#' + ids[i]);
+const destination = (i,lang) => roots[i] + publicFiles[lang] + (lang==='en' && i!==2 ? '' : '#'+ids[i]);
 // Serve only the expected destinations as local browser fixtures; public destinations are checked separately.
 const relatedFixtures = new Map(roots.flatMap((root,i)=>langs.map(lang=>[root+publicFiles[lang],{lang,id:ids[i]}])));
 const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
@@ -49,7 +49,7 @@ try {
       assert.equal(await page.locator('head [hreflang]').count(),6);
       assert.equal(await page.getByRole('navigation',{name:c.languages}).locator('[aria-current=page]').getAttribute('lang'),lang);
       const expected = [...baselineHrefs];
-      expected.splice(8,1,destination(0,lang),destination(1,lang));
+      expected.splice(8,1,destination(0,lang),destination(1,lang),destination(2,lang));
       assert.deepEqual(await page.locator('a:not(#languages a)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),expected);
       const next = langs[(i+1)%langs.length];
       for (let tab=0;tab<2+(i+1)%langs.length;tab++) await page.keyboard.press('Tab');
@@ -89,9 +89,9 @@ try {
       assert.match(await summary.innerText(), /: 0 /);
       assert.equal(await page.locator('#model-note').innerText(),c.note);
       assert.equal(await page.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
-      for (const i of [0,1]) {
+      for (const i of [0,1,2]) {
         const nav = page.locator('.net ul a');
-        assert.equal(await nav.count(),10);
+        assert.equal(await nav.count(),11);
         await nav.nth(5).focus();
         for(let n=0;n<=i;n++) await page.keyboard.press('Tab');
         const active=page.locator(':focus');
@@ -100,13 +100,13 @@ try {
         assert.equal(await active.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
         await Promise.all([page.waitForURL(destination(i,lang)),page.keyboard.press('Enter')]);
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
-        if(lang!=='en') await page.locator('#'+ids[i]+':focus').waitFor({timeout:3000});
+        if(lang!=='en'||i===2) await page.locator('#'+ids[i]+':focus').waitFor({timeout:3000});
         await page.goBack();
         assert.equal(page.url(),href(lang));
       }
       assert.deepEqual(foreign,[]);
       assert.deepEqual(errors,[]);
-      console.log('ok',lang,width,'both app links, keyboard focus, calculation and 22 original link positions');
+      console.log('ok',lang,width,'recovery, cost and energy links, keyboard focus and calculation');
     } finally { await ctx.close(); }
   }
 } finally { await browser.close(); }
