@@ -1,24 +1,27 @@
 # Green Cloud Picker
 
-Carbon-aware cloud region advisor: pick AWS/Azure/GCP regions by carbon intensity, latency and price. Free tool by [Zion Tech Group](https://ziontechgroup.com/).
+Compare the estimated monthly carbon dioxide emissions of the same workload across the example cloud regions. The illustrative grid-intensity factors are fixed approximate annual averages, not live grid data or exact measurements. The calculator runs locally in the browser.
 
-🌐 **Live:** https://ziontechgroup.com/green-cloud-picker/
+- [English](https://ziontechgroup.com/green-cloud-picker/)
+- [Português (Brasil)](https://ziontechgroup.com/green-cloud-picker/index-pt-br.html)
+- [Español](https://ziontechgroup.com/green-cloud-picker/index-es.html)
+- [Français](https://ziontechgroup.com/green-cloud-picker/index-fr.html)
+- [Deutsch](https://ziontechgroup.com/green-cloud-picker/index-de.html)
 
-## Features
-- Region ranking by grid carbon intensity
-- Latency and price overlays
-- Sustainability report export
+The model multiplies workload power (kW), hours per month, and data center PUE to estimate monthly energy use. It applies each region’s fixed grid factor in g CO₂/kWh and displays whole kg CO₂ per month. The default example (3 kW, 730 hours, 1.2 PUE) spans 66–1,761 kg across the examples, with a 1,695 kg difference.
 
 ## Related tools
-- [Zion AI Energy Sentinel](https://ziontechgroup.com/zion-ai-energy-sentinel/) — data-center energy analytics
-- [Energy Usage Optimizer](https://ziontechgroup.com/energy-usage-optimizer/) — facility energy analytics
-- [AI ROI Calculator](https://ziontechgroup.com/roi-calculator/) — TCO of cloud decisions
+- [Zion AI Energy Sentinel](https://ziontechgroup.com/zion-ai-energy-sentinel/)
+- [Energy Usage Optimizer](https://ziontechgroup.com/energy-usage-optimizer/)
+- [AI ROI Calculator](https://ziontechgroup.com/roi-calculator/)
 
 ## Part of the Zion App Network
-- 🗂️ Master directory — [Zion App Network](https://ziontechgroup.com/zion-app-network/) ([source](https://github.com/Zion-support/zion-app-network))
-- 🛠️ Suite doc: [Developer & SRE Tools Suite](https://github.com/Zion-support/zion-app-network/blob/main/docs/DEV_SRE_TOOLS_SUITE.md)
+- [Zion App Network](https://ziontechgroup.com/zion-app-network/) ([source](https://github.com/Zion-support/zion-app-network))
+- [Developer & SRE Tools Suite](https://github.com/Zion-support/zion-app-network/blob/main/docs/DEV_SRE_TOOLS_SUITE.md)
 
-🧰 Tools: https://ziontechgroup.com/tools/ · 💼 Plans: https://ziontechgroup.com/en/plans/ · ✉️ commercial@ziontechgroup.com
+[Tools](https://ziontechgroup.com/tools/) · [Plans](https://ziontechgroup.com/en/plans/) · commercial@ziontechgroup.com
 
----
+## Maintain translations
+Edit `locales.json` and regenerate with `node scripts/render.mjs`. Check generated files with `node scripts/render.mjs --check` and verify original numerical behavior with `node --test tests/numerical.test.mjs`. The browser check uses the assembled HTML and assets at the normal public paths via local fixtures (no application requests leave the browser test).
+
 © 2026 Zion Tech Group
