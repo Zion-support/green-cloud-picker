@@ -8,12 +8,20 @@ const home = 'https://ziontechgroup.com/green-cloud-picker/';
 const langs = Object.keys(locales);
 const href = lang => home + (lang === 'en' ? '' : file(lang));
 const baselineHrefs = ["https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com/ai-vendor-comparator/","https://ziontechgroup.com/token-context-calculator/","https://ziontechgroup.com/llm-cost-optimizer/","https://ziontechgroup.com/slo-calculator/","https://ziontechgroup.com/postmortem-generator/","https://ziontechgroup.com/rto-rpo-planner/","https://edge-ai.ziontechgroup.com","https://quantum.ziontechgroup.com","https://ziontechgroup.com/cloud-services/","https://ziontechgroup.com/zion-ai-quote-builder/","https://ziontechgroup.com/zion-ai-ticket-triage/","https://ziontechgroup.com/zion-ai-spare-parts-matcher/","https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/","https://ziontechgroup.com/zion-ai-rma-tracker/","https://ziontechgroup.com/zion-ai-agent-marketplace/","https://ziontechgroup.com/zion-app-network/","https://ziontechgroup.com/en/plans/","https://ziontechgroup.com/discovery/","https://ziontechgroup.com/"];
+const discoveryRoutes = {
+  en:'https://ziontechgroup.com/en/discovery/',
+  'pt-BR':'https://ziontechgroup.com/discovery/',
+  es:'https://ziontechgroup.com/es/discovery/',
+  fr:'https://ziontechgroup.com/fr/discovery/',
+  de:'https://ziontechgroup.com/de/discovery/',
+};
 const roots = ['https://ziontechgroup.com/rto-rpo-planner/','https://ziontechgroup.com/cloud-cost-estimator/','https://ziontechgroup.com/energy-usage-optimizer/'];
 const ids = ['planner-title','estimator-title','energy-title'];
 const publicFiles = {en:'','pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
 const destination = (i,lang) => roots[i] + publicFiles[lang] + (lang==='en' && i!==2 ? '' : '#'+ids[i]);
 // Serve only the expected destinations as local browser fixtures; public destinations are checked separately.
 const relatedFixtures = new Map(roots.flatMap((root,i)=>langs.map(lang=>[root+publicFiles[lang],{lang,id:ids[i]}])));
+const discoveryFixtures = new Map(Object.entries(discoveryRoutes).map(([lang,url])=>[url,lang]));
 const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
 for (const lang of langs) assets.set(file(lang),'text/html');
 const localFiles = new Map([...assets].map(([f,type]) => [f,{
@@ -33,6 +41,11 @@ try {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+fixture.lang+'"><title>Related-tool fixture</title><h1 tabindex="-1" id="'+fixture.id+'">Related tool</h1></html>'});
       }
+      const discoveryLocale = discoveryFixtures.get(url);
+      if (discoveryLocale && req.method() === 'GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+discoveryLocale+'"><title>Discovery fixture</title><h1>Discovery</h1></html>'});
+      }
       if (!details || req.method() !== 'GET') { foreign.push(url); return route.abort(); }
       return route.fulfill({contentType:details.type+';charset=utf-8',body:details.body});
     });
@@ -49,6 +62,7 @@ try {
       assert.equal(await page.locator('head [hreflang]').count(),6);
       assert.equal(await page.getByRole('navigation',{name:c.languages}).locator('[aria-current=page]').getAttribute('lang'),lang);
       const expected = [...baselineHrefs];
+      expected[20] = discoveryRoutes[lang];
       expected.splice(8,1,destination(0,lang),destination(1,lang),destination(2,lang));
       assert.deepEqual(await page.locator('a:not(#languages a)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),expected);
       const next = langs[(i+1)%langs.length];
@@ -104,9 +118,26 @@ try {
         await page.goBack();
         assert.equal(page.url(),href(lang));
       }
+      const footer = page.locator('.app-footer a');
+      assert.equal(await footer.count(),10);
+      const plans = footer.nth(7);
+      const discoveryLink = footer.nth(8);
+      assert.equal(await plans.innerText(),c.plans);
+      assert.equal(await discoveryLink.innerText(),c.discovery);
+      await plans.focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await discoveryLink.evaluate(e=>e===document.activeElement),true);
+      assert.equal(await discoveryLink.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),'https://ziontechgroup.com/');
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await discoveryLink.evaluate(e=>e===document.activeElement),true);
+      await Promise.all([page.waitForURL(discoveryRoutes[lang]),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.getByRole('heading',{name:'Discovery',exact:true}).count(),1);
       assert.deepEqual(foreign,[]);
       assert.deepEqual(errors,[]);
-      console.log('ok',lang,width,'recovery, cost and energy links, keyboard focus and calculation');
+      console.log('ok',lang,width,'recovery, cost, energy and Discovery links, keyboard focus and calculation');
     } finally { await ctx.close(); }
   }
 } finally { await browser.close(); }

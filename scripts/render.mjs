@@ -28,6 +28,7 @@ const hrefs = [
   "https://ziontechgroup.com/discovery/",
   "https://ziontechgroup.com/"
 ];
+const discovery = lang => lang === 'pt-BR' ? hrefs[20] : 'https://ziontechgroup.com/' + lang + '/discovery/';
 const escape = str => str.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const link = (href,title,lang) => '<a href="' + escape(href) + '"' + (lang ? ' hreflang="' + escape(lang) + '"' : '') + '>' + escape(title) + '</a>';
 const estimatorRoot = 'https://ziontechgroup.com/cloud-cost-estimator/';
@@ -101,7 +102,7 @@ ${network}
 <h2>${t('member')}</h2>
 <p>${t('explore')}</p>
 <p>${footer}</p>
-<p>${link(hrefs[19],c.plans)} · ${link(hrefs[20],c.discovery)} · ${link(hrefs[21],'ziontechgroup.com')}</p>
+<p>${link(hrefs[19],c.plans)} · ${link(discovery(lang),c.discovery)} · ${link(hrefs[21],'ziontechgroup.com')}</p>
 </footer>
 <script id="picker-copy" type="application/json">${data}</script>
 <script type="module" src="./picker.mjs"></script>
