@@ -35,6 +35,11 @@ const estimatorLabel = {
   en:'Cloud Cost Estimator', 'pt-BR':'Estimador de custo de nuvem', es:'Estimador de costes en la nube',
   fr:'Estimateur de coûts cloud', de:'Cloud-Kostenschätzer'
 };
+const energyRoot = 'https://ziontechgroup.com/energy-usage-optimizer/';
+const energyLabel = {
+  en:'Energy Usage Optimizer', 'pt-BR':'Otimizador do consumo de energia', es:'Optimizador del consumo de energía',
+  fr:'Optimiseur de consommation d’énergie', de:'Optimierer für den Energieverbrauch'
+};
 const related = (root,lang,anchor) => root + (lang === 'en' ? '' : file(lang) + '#' + anchor);
 export function page(lang) {
   const c = locales[lang];
@@ -47,7 +52,8 @@ export function page(lang) {
     if (key !== 'recovery') return ['<li>' + link(hrefs[2+i],c[key]) + '</li>'];
     return [
       '<li>' + link(related(hrefs[2+i],lang,'planner-title'),c[key],lang === 'en' ? undefined : lang) + '</li>',
-      '<li>' + link(related(estimatorRoot,lang,'estimator-title'),estimatorLabel[lang],lang) + '</li>'
+      '<li>' + link(related(estimatorRoot,lang,'estimator-title'),estimatorLabel[lang],lang) + '</li>',
+      '<li>' + link(energyRoot + (lang === 'en' ? '' : file(lang)) + '#energy-title',energyLabel[lang],lang) + '</li>'
     ];
   }).join('\n');
   const footer = 'quote triage spares dispatch rma agents directory'.split(' ').map((key,i)=>link(hrefs[12+i],c[key])).join(' · ');
