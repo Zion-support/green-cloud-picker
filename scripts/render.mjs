@@ -29,7 +29,13 @@ const hrefs = [
   "https://ziontechgroup.com/"
 ];
 const escape = str => str.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
-const link = (href,title) => '<a href="' + escape(href) + '">' + escape(title) + '</a>';
+const link = (href,title,lang) => '<a href="' + escape(href) + '"' + (lang ? ' hreflang="' + escape(lang) + '"' : '') + '>' + escape(title) + '</a>';
+const estimatorRoot = 'https://ziontechgroup.com/cloud-cost-estimator/';
+const estimatorLabel = {
+  en:'Cloud Cost Estimator', 'pt-BR':'Estimador de custo de nuvem', es:'Estimador de costes en la nube',
+  fr:'Estimateur de coûts cloud', de:'Cloud-Kostenschätzer'
+};
+const related = (root,lang,anchor) => root + (lang === 'en' ? '' : file(lang) + '#' + anchor);
 export function page(lang) {
   const c = locales[lang];
   const t = key => escape(c[key]);
@@ -37,7 +43,13 @@ export function page(lang) {
   const langs = Object.keys(names);
   const languageNav = langs.map(code=>'<a href="./' + (code === 'en' ? '' : file(code)) + '" lang="' + code + '" hreflang="' + code + '"' + (code === lang ? ' aria-current="page"' : '') + '>' + names[code] + '</a>').join('\n');
   const headLocales = langs.map(code=>'<link rel="alternate" hreflang="' + code + '" href="' + home(code) + '">').join('\n');
-  const network = 'hub vendor token llm slo postmortem recovery edge quantum'.split(' ').map((key,i)=>'<li>' + link(hrefs[2+i],c[key]) + '</li>').join('\n');
+  const network = 'hub vendor token llm slo postmortem recovery edge quantum'.split(' ').flatMap((key,i)=>{
+    if (key !== 'recovery') return ['<li>' + link(hrefs[2+i],c[key]) + '</li>'];
+    return [
+      '<li>' + link(related(hrefs[2+i],lang,'planner-title'),c[key],lang === 'en' ? undefined : lang) + '</li>',
+      '<li>' + link(related(estimatorRoot,lang,'estimator-title'),estimatorLabel[lang],lang) + '</li>'
+    ];
+  }).join('\n');
   const footer = 'quote triage spares dispatch rma agents directory'.split(' ').map((key,i)=>link(hrefs[12+i],c[key])).join(' · ');
   const data = JSON.stringify({countries:c.countries,unit:c.unit,difference:c.difference}).replace(/</g,'\\u003c');
   return `<!doctype html>
