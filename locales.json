@@ -1,6 +1,8 @@
 {
   "en": {
     "title": "Green Cloud Picker",
+    "recoveryExampleTitle": "Fictional example: Check recovery before choosing a region",
+    "recoveryExampleBody": "For the same workload, the estimate is 400 kg CO₂/month in region A and 600 in region B. Only B has a documented test that meets the recovery targets. Keep A pending until its recovery evidence is verified. This estimate approves neither region. Use the RTO/RPO planner below to record targets before comparing eligible options.",
     "description": "Compare estimated monthly CO₂ emissions for the same workload across cloud regions. Free tool by",
     "power": "Workload power draw (kW), e.g. 10 servers × 0.3 kW ≈ 3",
     "hours": "Hours per month",
@@ -52,6 +54,8 @@
   },
   "pt-BR": {
     "title": "Seletor de regiões de nuvem por emissões",
+    "recoveryExampleTitle": "Exemplo fictício: confira a recuperação antes de escolher uma região",
+    "recoveryExampleBody": "Para a mesma carga de trabalho, a estimativa é de 400 kg de CO₂/mês na região A e 600 na região B. Só B tem um teste documentado que atende às metas de recuperação. Mantenha A pendente até verificar a evidência de recuperação. Esta estimativa não aprova nenhuma das regiões. Use o planejador de RTO/RPO abaixo para registrar as metas antes de comparar as opções elegíveis.",
     "description": "Compare as emissões mensais estimadas de CO₂ da mesma carga de trabalho em diferentes regiões de nuvem. Ferramenta gratuita da",
     "power": "Potência da carga de trabalho (kW), por exemplo: 10 servidores × 0,3 kW ≈ 3",
     "hours": "Horas por mês",
@@ -103,6 +107,8 @@
   },
   "es": {
     "title": "Selector de regiones de nube por emisiones",
+    "recoveryExampleTitle": "Ejemplo ficticio: verifica la recuperación antes de elegir una región",
+    "recoveryExampleBody": "Para la misma carga de trabajo, la estimación es de 400 kg de CO₂ al mes en la región A y de 600 en la región B. Solo B cuenta con una prueba documentada que cumple los objetivos de recuperación. Deja A pendiente hasta verificar esa evidencia. Esta estimación no aprueba ninguna región. Usa el planificador de RTO/RPO que figura abajo para registrar los objetivos antes de comparar las opciones aptas.",
     "description": "Compara las emisiones mensuales estimadas de CO₂ de la misma carga de trabajo en distintas regiones de nube. Herramienta gratuita de",
     "power": "Potencia de la carga de trabajo (kW), p. ej., 10 servidores × 0,3 kW ≈ 3",
     "hours": "Horas al mes",
@@ -154,6 +160,8 @@
   },
   "fr": {
     "title": "Sélecteur de régions cloud par émissions",
+    "recoveryExampleTitle": "Exemple fictif : vérifier la reprise avant de choisir une région",
+    "recoveryExampleBody": "Pour une même charge de travail, l’estimation est de 400 kg de CO₂ par mois dans la région A et de 600 dans la région B. Seule B dispose d’un test documenté qui satisfait aux objectifs de reprise. Laissez A en attente jusqu’à la vérification des preuves de reprise. Cette estimation ne valide aucune région. Utilisez le planificateur RTO/RPO ci-dessous pour consigner les objectifs avant de comparer les options admissibles.",
     "description": "Comparez les émissions mensuelles estimées de CO₂ d’une même charge de travail dans différentes régions cloud. Outil gratuit de",
     "power": "Puissance de la charge de travail (kW), p. ex. 10 serveurs × 0,3 kW ≈ 3",
     "hours": "Heures par mois",
@@ -205,6 +213,8 @@
   },
   "de": {
     "title": "Cloud-Regionswahl nach Emissionen",
+    "recoveryExampleTitle": "Fiktives Beispiel: Wiederherstellung vor der Regionswahl prüfen",
+    "recoveryExampleBody": "Für dieselbe Arbeitslast werden in Region A 400 kg CO₂ pro Monat und in Region B 600 kg geschätzt. Nur für B liegt ein dokumentierter Test vor, der die Wiederherstellungsziele erfüllt. Lassen Sie A offen, bis der Wiederherstellungsnachweis geprüft ist. Diese Schätzung gibt keine der beiden Regionen frei. Halten Sie die Ziele im unten verlinkten RTO-/RPO-Planer fest, bevor Sie geeignete Optionen vergleichen.",
     "description": "Vergleichen Sie die geschätzten monatlichen CO₂-Emissionen derselben Arbeitslast in verschiedenen Cloud-Regionen. Kostenloses Werkzeug von",
     "power": "Leistungsaufnahme der Arbeitslast (kW), z. B. 10 Server × 0,3 kW ≈ 3",
     "hours": "Stunden pro Monat",

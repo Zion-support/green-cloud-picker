@@ -135,6 +135,14 @@ try {
       await Promise.all([page.waitForURL(discoveryRoutes[lang]),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.getByRole('heading',{name:'Discovery',exact:true}).count(),1);
+      await page.goto(href(lang)+'#region-recovery-example');
+      await page.locator('#region-recovery-example:focus').waitFor({timeout:5000});
+      const example = page.locator('section[aria-labelledby="region-recovery-example"]');
+      assert.equal(await example.getByRole('heading',{level:2}).innerText(),c.recoveryExampleTitle);
+      assert.equal(await example.locator('p').innerText(),c.recoveryExampleBody);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('.net ul a').first().evaluate(link=>link===document.activeElement),true);
+      console.log('ok',lang,width,'fictional region recovery example and native fragment focus');
       assert.deepEqual(foreign,[]);
       assert.deepEqual(errors,[]);
       console.log('ok',lang,width,'recovery, cost, energy and Discovery links, keyboard focus and calculation');

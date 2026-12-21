@@ -90,6 +90,7 @@ ${languageNav}
 <tbody id="region-rows"></tbody></table>
 </div>
 <p id="summary" role="status" class="muted" aria-atomic="true"></p>
+<section aria-labelledby="region-recovery-example"><h2 id="region-recovery-example" tabindex="-1">${t('recoveryExampleTitle')}</h2><p>${t('recoveryExampleBody')}</p></section>
 <section class="net"><h2>${t('network')}</h2>
 <ul>
 ${network}
