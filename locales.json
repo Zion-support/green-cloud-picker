@@ -50,7 +50,12 @@
       "Japan",
       "India",
       "Australia"
-    ]
+    ],
+    "sinTitle": "Fictional example: Brazilian electricity grid (SIN)",
+    "sinSourceNote": "Brazil’s Ministry of the Environment and Climate Change (MMA) reports in its PNAR a national interconnected grid (SIN) annual average factor attributed to MCTI: 0.0545 t CO₂/MWh for 2024 and 0.0461 t CO₂/MWh from 2025 in the plan’s model. This example uses the latter as a fixed reference, not a live measurement.",
+    "sinFormula": "3 kW × 730 h × PUE 1.2 = 2,628 kWh; 2,628 kWh × 46.1 g CO₂/kWh ÷ 1,000 ≈ 121 kg CO₂/month.",
+    "sinLimit": "This is an illustrative electricity-only grid estimate, separate from the interactive region table. It is not an AWS region or cloud facility measurement, a full CO₂e footprint, a provider ranking or a recommendation. For a real workload, verify the facility’s energy use, applicable emission factor and recovery requirements before choosing.",
+    "sinSource": "MMA PNAR, PDF page 28 (Portuguese)"
   },
   "pt-BR": {
     "title": "Seletor de regiões de nuvem por emissões",
@@ -103,7 +108,12 @@
       "Japão",
       "Índia",
       "Austrália"
-    ]
+    ],
+    "sinTitle": "Exemplo fictício: rede elétrica brasileira (SIN)",
+    "sinSourceNote": "O Ministério do Meio Ambiente e Mudança do Clima (MMA) informa no PNAR um fator médio anual do Sistema Interligado Nacional (SIN), atribuído ao MCTI: 0,0545 t CO₂/MWh em 2024 e 0,0461 t CO₂/MWh a partir de 2025 no modelo do plano. Este exemplo usa o último valor como referência fixa, não como medição em tempo real.",
+    "sinFormula": "3 kW × 730 h × PUE 1,2 = 2.628 kWh; 2.628 kWh × 46,1 g CO₂/kWh ÷ 1.000 ≈ 121 kg CO₂/mês.",
+    "sinLimit": "Esta é uma estimativa ilustrativa apenas da eletricidade da rede, separada da tabela interativa de regiões. Não é uma medição de uma região AWS ou de uma instalação de nuvem, uma pegada completa em CO₂e, um ranking de fornecedores nem uma recomendação. Em uma carga real, verifique o consumo da instalação, o fator de emissão aplicável e os requisitos de recuperação antes de decidir.",
+    "sinSource": "MMA PNAR, página 28 do PDF (português)"
   },
   "es": {
     "title": "Selector de regiones de nube por emisiones",
@@ -156,7 +166,12 @@
       "Japón",
       "India",
       "Australia"
-    ]
+    ],
+    "sinTitle": "Ejemplo ficticio: red eléctrica brasileña (SIN)",
+    "sinSourceNote": "El Ministerio de Medio Ambiente y Cambio Climático de Brasil (MMA) recoge en su PNAR un factor medio anual del Sistema Interconectado Nacional (SIN), atribuido al MCTI: 0,0545 t CO₂/MWh en 2024 y 0,0461 t CO₂/MWh a partir de 2025 en el modelo del plan. Este ejemplo utiliza este último valor como referencia fija, no como medición en tiempo real.",
+    "sinFormula": "3 kW × 730 h × PUE 1,2 = 2628 kWh; 2628 kWh × 46,1 g CO₂/kWh ÷ 1000 ≈ 121 kg CO₂/mes.",
+    "sinLimit": "Es una estimación ilustrativa de la electricidad de la red, independiente de la tabla interactiva de regiones. No es una medición de una región AWS o de una instalación de nube, una huella completa en CO₂e, una clasificación de proveedores ni una recomendación. Para una carga real, compruebe el consumo de la instalación, el factor de emisión aplicable y los requisitos de recuperación antes de decidir.",
+    "sinSource": "MMA PNAR, página 28 del PDF (portugués)"
   },
   "fr": {
     "title": "Sélecteur de régions cloud par émissions",
@@ -209,7 +224,12 @@
       "Japon",
       "Inde",
       "Australie"
-    ]
+    ],
+    "sinTitle": "Exemple fictif : réseau électrique brésilien (SIN)",
+    "sinSourceNote": "Le ministère brésilien de l’Environnement et du Changement climatique (MMA) indique dans son PNAR un facteur annuel moyen du réseau national interconnecté (SIN), attribué au MCTI : 0,0545 t CO₂/MWh en 2024 et 0,0461 t CO₂/MWh à partir de 2025 dans le modèle du plan. Cet exemple utilise cette dernière valeur comme référence fixe, et non comme mesure en temps réel.",
+    "sinFormula": "3 kW × 730 h × PUE 1,2 = 2 628 kWh ; 2 628 kWh × 46,1 g CO₂/kWh ÷ 1 000 ≈ 121 kg CO₂/mois.",
+    "sinLimit": "Cette estimation illustrative ne concerne que l’électricité du réseau et reste distincte du tableau interactif des régions. Il ne s’agit ni d’une mesure d’une région AWS ou d’un site cloud, ni d’une empreinte complète en CO₂e, ni d’un classement des prestataires, ni d’une recommandation. Pour une charge réelle, vérifiez la consommation du site, le facteur d’émission applicable et les exigences de reprise avant de choisir.",
+    "sinSource": "MMA PNAR, page 28 du PDF (en portugais)"
   },
   "de": {
     "title": "Cloud-Regionswahl nach Emissionen",
@@ -262,6 +282,11 @@
       "Japan",
       "Indien",
       "Australien"
-    ]
+    ],
+    "sinTitle": "Fiktives Beispiel: brasilianisches Stromnetz (SIN)",
+    "sinSourceNote": "Das brasilianische Ministerium für Umwelt und Klimawandel (MMA) nennt im PNAR einen jährlichen Durchschnittsfaktor des nationalen Verbundnetzes (SIN), der dem MCTI zugeschrieben wird: 0,0545 t CO₂/MWh für 2024 und 0,0461 t CO₂/MWh ab 2025 im Modell des Plans. Dieses Beispiel verwendet den zweiten Wert als feste Referenz und nicht als Echtzeitmessung.",
+    "sinFormula": "3 kW × 730 h × PUE 1,2 = 2.628 kWh; 2.628 kWh × 46,1 g CO₂/kWh ÷ 1.000 ≈ 121 kg CO₂/Monat.",
+    "sinLimit": "Diese illustrative Schätzung betrifft nur den Netzstrom und ist von der interaktiven Regionentabelle getrennt. Sie ist weder eine Messung einer AWS-Region oder eines Cloud-Standorts noch ein vollständiger CO₂e-Fußabdruck, eine Rangliste von Anbietern oder eine Empfehlung. Prüfen Sie bei einer realen Arbeitslast vor der Auswahl den Stromverbrauch am Standort, den anwendbaren Emissionsfaktor und die Wiederherstellungsanforderungen.",
+    "sinSource": "MMA PNAR, PDF-Seite 28 (Portugiesisch)"
   }
 }
