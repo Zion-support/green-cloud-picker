@@ -52,7 +52,7 @@ try {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+plansLocale+'"><title>Plans fixture</title><h1>Plans</h1></html>'});
       }
-      if (url === sinSourceURL.split('#')[0] && req.method() === 'GET') {
+      if (url.split('#')[0] === sinSourceURL.split('#')[0] && req.method() === 'GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="pt-BR"><title>PNAR source fixture</title><h1>PNAR source fixture</h1></html>'});
       }
