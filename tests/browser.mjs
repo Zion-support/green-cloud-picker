@@ -24,6 +24,8 @@ const relatedFixtures = new Map(roots.flatMap((root,i)=>langs.map(lang=>[root+pu
 const plansURL = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLang = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
 const plansFixtures = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
+const directoryRoutes = {en:'https://ziontechgroup.com/zion-app-network/','pt-BR':'https://ziontechgroup.com/zion-app-network/directory-pt.html',es:'https://ziontechgroup.com/zion-app-network/directory-es.html',fr:'https://ziontechgroup.com/zion-app-network/directory-fr.html',de:'https://ziontechgroup.com/zion-app-network/directory-de.html'};
+const directoryFixtures = new Map(Object.entries(directoryRoutes).map(([lang,url])=>[url,lang]));
 const discoveryFixtures = new Map(Object.entries(discoveryRoutes).map(([lang,url])=>[url,lang]));
 const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
 for (const lang of langs) assets.set(file(lang),'text/html');
@@ -49,6 +51,11 @@ try {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+plansLocale+'"><title>Plans fixture</title><h1>Plans</h1></html>'});
       }
+      const directoryLocale = directoryFixtures.get(url);
+      if (directoryLocale && req.method() === 'GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+directoryLocale+'"><title>Directory fixture</title><h1>Directory</h1></html>'});
+      }
       const discoveryLocale = discoveryFixtures.get(url);
       if (discoveryLocale && req.method() === 'GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
@@ -70,6 +77,7 @@ try {
       assert.equal(await page.locator('head [hreflang]').count(),6);
       assert.equal(await page.getByRole('navigation',{name:c.languages}).locator('[aria-current=page]').getAttribute('lang'),lang);
       const expected = [...baselineHrefs];
+      expected[18] = directoryRoutes[lang];
       expected[19] = plansURL(lang);
       expected[20] = discoveryRoutes[lang];
       expected.splice(8,1,destination(0,lang),destination(1,lang),destination(2,lang));
@@ -129,6 +137,7 @@ try {
       }
       const footer = page.locator('.app-footer a');
       assert.equal(await footer.count(),10);
+      const directory = footer.nth(6);
       const plans = footer.nth(7);
       const discoveryLink = footer.nth(8);
       assert.equal(await plans.innerText(),c.plans);
@@ -137,6 +146,18 @@ try {
       assert.equal(await plans.getAttribute('href'),plansURL(lang));
       assert.equal(await plans.getAttribute('hreflang'),lang==='en'?null:plansLang(lang));
       assert.equal(await discoveryLink.innerText(),c.discovery);
+      assert.equal(await directory.innerText(),c.directory);
+      assert.equal(await directory.getAttribute('href'),directoryRoutes[lang]);
+      assert.equal(await directory.getAttribute('hreflang'),lang==='en'?null:lang);
+      await footer.nth(5).focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await directory.evaluate(e=>e===document.activeElement),true);
+      assert.equal(await directory.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(directoryRoutes[lang]),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.getByRole('heading',{name:'Directory',exact:true}).count(),1);
+      console.log('ok',lang,width,'native keyboard Directory destination and language');
+      await page.goto(href(lang));
       await plans.focus();
       await page.keyboard.press('Tab');
       assert.equal(await discoveryLink.evaluate(e=>e===document.activeElement),true);
