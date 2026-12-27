@@ -28,6 +28,9 @@ const hrefs = [
   "https://ziontechgroup.com/discovery/",
   "https://ziontechgroup.com/"
 ];
+// Plans are published in English and Brazilian Portuguese only.
+const plans = lang => lang === 'pt-BR' ? 'https://ziontechgroup.com/plans/' : hrefs[19];
+const plansLocale = lang => lang === 'en' ? undefined : lang === 'pt-BR' ? lang : 'en';
 const discovery = lang => lang === 'pt-BR' ? hrefs[20] : 'https://ziontechgroup.com/' + lang + '/discovery/';
 const escape = str => str.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const link = (href,title,lang) => '<a href="' + escape(href) + '"' + (lang ? ' hreflang="' + escape(lang) + '"' : '') + '>' + escape(title) + '</a>';
@@ -103,7 +106,7 @@ ${network}
 <h2>${t('member')}</h2>
 <p>${t('explore')}</p>
 <p>${footer}</p>
-<p>${link(hrefs[19],c.plans)} · ${link(discovery(lang),c.discovery)} · ${link(hrefs[21],'ziontechgroup.com')}</p>
+<p>${link(plans(lang),c.plans,plansLocale(lang))} · ${link(discovery(lang),c.discovery)} · ${link(hrefs[21],'ziontechgroup.com')}</p>
 </footer>
 <script id="picker-copy" type="application/json">${data}</script>
 <script type="module" src="./picker.mjs"></script>
