@@ -37,7 +37,7 @@ test('Plans footer preserves native Portuguese or explicitly discloses English',
 
 test('Directory footer preserves the native language across all five pages', () => {
   const expected = [
-    ['index.html','/zion-app-network/','','Apps Directory'],
+    ['index.html','/zion-app-network/directory-en.html',' hreflang="en"','Apps Directory'],
     ['index-pt-br.html','/zion-app-network/directory-pt.html',' hreflang="pt-BR"','Diretório de apps'],
     ['index-es.html','/zion-app-network/directory-es.html',' hreflang="es"','Directorio de aplicaciones'],
     ['index-fr.html','/zion-app-network/directory-fr.html',' hreflang="fr"','Annuaire des applications'],
