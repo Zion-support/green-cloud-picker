@@ -24,7 +24,7 @@ const relatedFixtures = new Map(roots.flatMap((root,i)=>langs.map(lang=>[root+pu
 const plansURL = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLang = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
 const plansFixtures = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
-const directoryRoutes = {en:'https://ziontechgroup.com/zion-app-network/','pt-BR':'https://ziontechgroup.com/zion-app-network/directory-pt.html',es:'https://ziontechgroup.com/zion-app-network/directory-es.html',fr:'https://ziontechgroup.com/zion-app-network/directory-fr.html',de:'https://ziontechgroup.com/zion-app-network/directory-de.html'};
+const directoryRoutes = {en:'https://ziontechgroup.com/zion-app-network/directory-en.html','pt-BR':'https://ziontechgroup.com/zion-app-network/directory-pt.html',es:'https://ziontechgroup.com/zion-app-network/directory-es.html',fr:'https://ziontechgroup.com/zion-app-network/directory-fr.html',de:'https://ziontechgroup.com/zion-app-network/directory-de.html'};
 const directoryFixtures = new Map(Object.entries(directoryRoutes).map(([lang,url])=>[url,lang]));
 const discoveryFixtures = new Map(Object.entries(discoveryRoutes).map(([lang,url])=>[url,lang]));
 const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
@@ -148,7 +148,7 @@ try {
       assert.equal(await discoveryLink.innerText(),c.discovery);
       assert.equal(await directory.innerText(),c.directory);
       assert.equal(await directory.getAttribute('href'),directoryRoutes[lang]);
-      assert.equal(await directory.getAttribute('hreflang'),lang==='en'?null:lang);
+      assert.equal(await directory.getAttribute('hreflang'),lang);
       await footer.nth(5).focus();
       await page.keyboard.press('Tab');
       assert.equal(await directory.evaluate(e=>e===document.activeElement),true);
