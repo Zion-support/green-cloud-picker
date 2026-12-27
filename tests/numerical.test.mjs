@@ -34,3 +34,19 @@ test('Plans footer preserves native Portuguese or explicitly discloses English',
     assert.deepEqual(matches.map(([,url,props,text])=>[url,props,text]), [[href,attrs,label]],lang);
   }
 });
+
+test('Directory footer preserves the native language across all five pages', () => {
+  const expected = [
+    ['index.html','/zion-app-network/','','Apps Directory'],
+    ['index-pt-br.html','/zion-app-network/directory-pt.html',' hreflang="pt-BR"','Diretório de apps'],
+    ['index-es.html','/zion-app-network/directory-es.html',' hreflang="es"','Directorio de aplicaciones'],
+    ['index-fr.html','/zion-app-network/directory-fr.html',' hreflang="fr"','Annuaire des applications'],
+    ['index-de.html','/zion-app-network/directory-de.html',' hreflang="de"','App-Verzeichnis']
+  ];
+  for (const [file,href,attrs,label] of expected) {
+    const html = readFileSync(new URL('../'+file, import.meta.url),'utf8');
+    const footer = html.split('<footer class="app-footer">')[1].split('</footer>')[0];
+    const links = [...footer.matchAll(/<a href="https:\/\/ziontechgroup\.com(\/zion-app-network\/(?:directory-[a-z]+\.html)?)"([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([,url,props,text])=>[url,props,text]), [[href,attrs,label]],file);
+  }
+});
