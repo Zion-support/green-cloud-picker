@@ -50,3 +50,37 @@ test('Directory footer preserves the native language across all five pages', () 
     assert.deepEqual(links.map(([,url,props,text])=>[url,props,text]), [[href,attrs,label]],file);
   }
 });
+
+test('Separate static Brazilian SIN example: fixed source, annual factors, arithmetic and all five localized pages', () => {
+  // MMA PNAR page 28 cites 0.0461 t CO₂/MWh in its model from 2025, not a live facility measurement.
+  const kwh=3*730*1.2;
+  const gramsPerKwh=0.0461*1000;
+  assert.equal(kwh,2628);
+  assert.equal(gramsPerKwh,46.1);
+  assert.ok(Math.abs(kwh*gramsPerKwh/1000-121.1508)<1e-9);
+  assert.equal(Math.round(kwh*gramsPerKwh/1000),121);
+  assert.equal(compare(3,730,1.2).rows.length,11);
+  assert.ok(compare(3,730,1.2).rows.every(r=>raw.some(([id,factor])=>r.id===id&&r.factor===factor)));
+  const expected = [
+    ['index.html','0.0545','0.0461','2,628','46.1','121 kg CO₂/month'],
+    ['index-pt-br.html','0,0545','0,0461','2.628','46,1','121 kg CO₂/mês'],
+    ['index-es.html','0,0545','0,0461','2628','46,1','121 kg CO₂/mes'],
+    ['index-fr.html','0,0545','0,0461','2 628','46,1','121 kg CO₂/mois'],
+    ['index-de.html','0,0545','0,0461','2.628','46,1','121 kg CO₂/Monat']
+  ];
+  const source = 'https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/pnar.pdf#page=28';
+  for (const [file,oldFactor,newFactor,energy,intensity,result] of expected) {
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const matches=[...html.matchAll(/<section aria-labelledby="brazil-sin-example">([\s\S]*?)<\/section>/g)];
+    assert.equal(matches.length,1,file);
+    const section=matches[0][1];
+    const context=section.match(/<p data-sin-context>([^<]+)<\/p>/)[1];
+    const formula=section.match(/<p data-sin-formula>([^<]+)<\/p>/)[1];
+    assert.ok(context.includes(oldFactor)&&context.includes(newFactor)&&context.includes('2024')&&context.includes('2025')&&context.includes('MCTI')&&context.includes('MMA'),file);
+    assert.ok(formula.includes(energy+' kWh')&&formula.includes(intensity+' g CO₂/kWh')&&formula.includes('≈ '+result),file);
+    assert.ok(section.includes('<p data-sin-limit>')&&section.includes('AWS')&&section.includes('CO₂e'),file);
+    assert.equal(section.split('href="'+source+'" hreflang="pt-BR"').length,2,file);
+    assert.doesNotMatch(section,/<(?:form|input|script|iframe|button|select|textarea)\b/i,file);
+    assert.ok(html.indexOf('id="region-recovery-example"')<html.indexOf('id="brazil-sin-example"'),file);
+  }
+});

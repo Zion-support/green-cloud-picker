@@ -33,6 +33,7 @@ const directory = lang => hrefs[18] + 'directory-' + (lang === 'pt-BR' ? 'pt' : 
 const plans = lang => lang === 'pt-BR' ? 'https://ziontechgroup.com/plans/' : hrefs[19];
 const plansLocale = lang => lang === 'en' ? undefined : lang === 'pt-BR' ? lang : 'en';
 const discovery = lang => lang === 'pt-BR' ? hrefs[20] : 'https://ziontechgroup.com/' + lang + '/discovery/';
+const sinSourceURL = 'https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/pnar.pdf#page=28';
 const escape = str => str.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const link = (href,title,lang) => '<a href="' + escape(href) + '"' + (lang ? ' hreflang="' + escape(lang) + '"' : '') + '>' + escape(title) + '</a>';
 const estimatorRoot = 'https://ziontechgroup.com/cloud-cost-estimator/';
@@ -100,6 +101,13 @@ ${languageNav}
 ${network}
 </ul>
 <p>${t('assess')} ${link(hrefs[11],c.services + ' →')}</p>
+</section>
+<section aria-labelledby="brazil-sin-example">
+<h2 id="brazil-sin-example" tabindex="-1">${t('sinTitle')}</h2>
+<p data-sin-context>${t('sinSourceNote')}</p>
+<p data-sin-formula>${t('sinFormula')}</p>
+<p data-sin-limit>${t('sinLimit')}</p>
+<p>${link(sinSourceURL,c.sinSource,'pt-BR')}</p>
 </section>
 <p class="muted">© 2026 Zion Tech Group</p>
 </main>

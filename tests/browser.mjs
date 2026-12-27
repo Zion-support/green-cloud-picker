@@ -15,6 +15,7 @@ const discoveryRoutes = {
   fr:'https://ziontechgroup.com/fr/discovery/',
   de:'https://ziontechgroup.com/de/discovery/',
 };
+const sinSourceURL = 'https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/pnar.pdf#page=28';
 const roots = ['https://ziontechgroup.com/rto-rpo-planner/','https://ziontechgroup.com/cloud-cost-estimator/','https://ziontechgroup.com/energy-usage-optimizer/'];
 const ids = ['planner-title','estimator-title','energy-title'];
 const publicFiles = {en:'','pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
@@ -51,6 +52,10 @@ try {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+plansLocale+'"><title>Plans fixture</title><h1>Plans</h1></html>'});
       }
+      if (url.split('#')[0] === sinSourceURL.split('#')[0] && req.method() === 'GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="pt-BR"><title>PNAR source fixture</title><h1>PNAR source fixture</h1></html>'});
+      }
       const directoryLocale = directoryFixtures.get(url);
       if (directoryLocale && req.method() === 'GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
@@ -81,6 +86,7 @@ try {
       expected[19] = plansURL(lang);
       expected[20] = discoveryRoutes[lang];
       expected.splice(8,1,destination(0,lang),destination(1,lang),destination(2,lang));
+      expected.splice(14,0,sinSourceURL);
       assert.deepEqual(await page.locator('a:not(#languages a)').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),expected);
       const next = langs[(i+1)%langs.length];
       for (let tab=0;tab<2+(i+1)%langs.length;tab++) await page.keyboard.press('Tab');
@@ -186,6 +192,29 @@ try {
       await page.keyboard.press('Tab');
       assert.equal(await page.locator('.net ul a').first().evaluate(link=>link===document.activeElement),true);
       console.log('ok',lang,width,'fictional region recovery example and native fragment focus');
+      await page.goto(href(lang)+'#brazil-sin-example');
+      await page.locator('#brazil-sin-example:focus').waitFor({timeout:5000});
+      const sin = page.locator('section[aria-labelledby="brazil-sin-example"]');
+      assert.equal(await sin.getByRole('heading',{level:2}).innerText(),c.sinTitle);
+      assert.equal(await sin.locator('[data-sin-context]').textContent(),c.sinSourceNote);
+      assert.equal(await sin.locator('[data-sin-formula]').textContent(),c.sinFormula);
+      assert.equal(await sin.locator('[data-sin-limit]').textContent(),c.sinLimit);
+      assert.equal(await sin.locator('input,textarea,select,button,form,script,iframe').count(),0);
+      const source = sin.getByRole('link',{name:c.sinSource,exact:true});
+      assert.equal(await source.getAttribute('href'),sinSourceURL);
+      assert.equal(await source.getAttribute('hreflang'),'pt-BR');
+      await page.keyboard.press('Tab');
+      assert.equal(await source.evaluate(e=>e===document.activeElement),true);
+      assert.equal(await source.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(sinSourceURL),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+      assert.equal(await page.getByRole('heading',{name:'PNAR source fixture',exact:true}).count(),1);
+      await page.goBack();
+      assert.equal(page.url(),href(lang)+'#brazil-sin-example');
+      assert.deepEqual(await page.getByRole('spinbutton').evaluateAll(nodes=>nodes.map(e=>e.value)),['3','730','1.2']);
+      assert.equal(await page.locator('#table-result').isVisible(),false);
+      assert.equal(await page.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
+      console.log('ok',lang,width,'fixed Brazilian SIN illustration and keyboard source fixture; calculator unchanged');
       assert.deepEqual(foreign,[]);
       assert.deepEqual(errors,[]);
       console.log('ok',lang,width,'recovery, cost, energy and Discovery links, keyboard focus and calculation');
