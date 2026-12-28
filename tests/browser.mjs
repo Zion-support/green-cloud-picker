@@ -9,11 +9,11 @@ const langs = Object.keys(locales);
 const href = lang => home + (lang === 'en' ? '' : file(lang));
 const baselineHrefs = ["https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com","https://ziontechgroup.com/ai-vendor-comparator/","https://ziontechgroup.com/token-context-calculator/","https://ziontechgroup.com/llm-cost-optimizer/","https://ziontechgroup.com/slo-calculator/","https://ziontechgroup.com/postmortem-generator/","https://ziontechgroup.com/rto-rpo-planner/","https://edge-ai.ziontechgroup.com","https://quantum.ziontechgroup.com","https://ziontechgroup.com/cloud-services/","https://ziontechgroup.com/zion-ai-quote-builder/","https://ziontechgroup.com/zion-ai-ticket-triage/","https://ziontechgroup.com/zion-ai-spare-parts-matcher/","https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/","https://ziontechgroup.com/zion-ai-rma-tracker/","https://ziontechgroup.com/zion-ai-agent-marketplace/","https://ziontechgroup.com/zion-app-network/","https://ziontechgroup.com/en/plans/","https://ziontechgroup.com/discovery/","https://ziontechgroup.com/"];
 const discoveryRoutes = {
-  en:'https://ziontechgroup.com/en/discovery/',
-  'pt-BR':'https://ziontechgroup.com/discovery/',
-  es:'https://ziontechgroup.com/es/discovery/',
-  fr:'https://ziontechgroup.com/fr/discovery/',
-  de:'https://ziontechgroup.com/de/discovery/',
+  en:'https://ziontechgroup.com/en/discovery/#dq',
+  'pt-BR':'https://ziontechgroup.com/pt/discovery/#dq',
+  es:'https://ziontechgroup.com/es/discovery/#dq',
+  fr:'https://ziontechgroup.com/fr/discovery/#dq',
+  de:'https://ziontechgroup.com/de/discovery/#dq',
 };
 const sinSourceURL = 'https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/pnar.pdf#page=28';
 const roots = ['https://ziontechgroup.com/rto-rpo-planner/','https://ziontechgroup.com/cloud-cost-estimator/','https://ziontechgroup.com/energy-usage-optimizer/'];
@@ -27,7 +27,7 @@ const plansLang = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
 const plansFixtures = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
 const directoryRoutes = {en:'https://ziontechgroup.com/zion-app-network/directory-en.html','pt-BR':'https://ziontechgroup.com/zion-app-network/directory-pt.html',es:'https://ziontechgroup.com/zion-app-network/directory-es.html',fr:'https://ziontechgroup.com/zion-app-network/directory-fr.html',de:'https://ziontechgroup.com/zion-app-network/directory-de.html'};
 const directoryFixtures = new Map(Object.entries(directoryRoutes).map(([lang,url])=>[url,lang]));
-const discoveryFixtures = new Map(Object.entries(discoveryRoutes).map(([lang,url])=>[url,lang]));
+const discoveryFixtures = new Map(Object.entries(discoveryRoutes).map(([lang,url])=>[url.split('#')[0],lang]));
 const assets = new Map([['picker.css','text/css'],['picker.mjs','text/javascript']]);
 for (const lang of langs) assets.set(file(lang),'text/html');
 const localFiles = new Map([...assets].map(([f,type]) => [f,{
@@ -64,7 +64,7 @@ try {
       const discoveryLocale = discoveryFixtures.get(url);
       if (discoveryLocale && req.method() === 'GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
-          body:'<!doctype html><html lang="'+discoveryLocale+'"><title>Discovery fixture</title><h1>Discovery</h1></html>'});
+          body:'<!doctype html><html lang="'+discoveryLocale+'"><title>Discovery fixture</title><h1>Discovery</h1><section id="dq">Free questionnaire</section></html>'});
       }
       if (!details || req.method() !== 'GET') { foreign.push(url); return route.abort(); }
       return route.fulfill({contentType:details.type+';charset=utf-8',body:details.body});
@@ -152,6 +152,8 @@ try {
       assert.equal(await plans.getAttribute('href'),plansURL(lang));
       assert.equal(await plans.getAttribute('hreflang'),lang==='en'?null:plansLang(lang));
       assert.equal(await discoveryLink.innerText(),c.discovery);
+      assert.equal(await discoveryLink.getAttribute('href'),discoveryRoutes[lang]);
+      assert.equal(await discoveryLink.getAttribute('hreflang'),lang);
       assert.equal(await directory.innerText(),c.directory);
       assert.equal(await directory.getAttribute('href'),directoryRoutes[lang]);
       assert.equal(await directory.getAttribute('hreflang'),lang);
@@ -175,6 +177,7 @@ try {
       await Promise.all([page.waitForURL(discoveryRoutes[lang]),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.getByRole('heading',{name:'Discovery',exact:true}).count(),1);
+      assert.equal(await page.locator('#dq').isVisible(),true);
       await page.goto(href(lang));
       await footer.nth(6).focus();
       await page.keyboard.press('Tab');
