@@ -55,7 +55,9 @@
     "sinSourceNote": "Brazil’s Ministry of the Environment and Climate Change (MMA) reports in its PNAR a national interconnected grid (SIN) annual average factor attributed to MCTI: 0.0545 t CO₂/MWh for 2024 and 0.0461 t CO₂/MWh from 2025 in the plan’s model. This example uses the latter as a fixed reference, not a live measurement.",
     "sinFormula": "3 kW × 730 h × PUE 1.2 = 2,628 kWh; 2,628 kWh × 46.1 g CO₂/kWh ÷ 1,000 ≈ 121 kg CO₂/month.",
     "sinLimit": "This is an illustrative electricity-only grid estimate, separate from the interactive region table. It is not an AWS region or cloud facility measurement, a full CO₂e footprint, a provider ranking or a recommendation. For a real workload, verify the facility’s energy use, applicable emission factor and recovery requirements before choosing.",
-    "sinSource": "MMA PNAR, PDF page 28 (Portuguese)"
+    "sinSource": "MMA PNAR, PDF page 28 (Portuguese)",
+    "meterBoundary": "Fictional meter-boundary example: 3 kW of IT equipment × 730 h × PUE 1.2 = 2628 kWh at the facility boundary. If 3 kW already includes facility overhead such as cooling, the same 730 h gives 2190 kWh; applying PUE again would count that overhead twice. Confirm what the meter includes and use IT-only power in this model. The same PUE applies to every listed region, not measured facility efficiency. Compare billed electricity separately using the energy worksheet below; no data are transferred.",
+    "energyLinkLabel": "Energy Usage Optimizer: compare monthly kWh and billed cost"
   },
   "pt-BR": {
     "title": "Seletor de regiões de nuvem por emissões",
@@ -113,7 +115,9 @@
     "sinSourceNote": "O Ministério do Meio Ambiente e Mudança do Clima (MMA) informa no PNAR um fator médio anual do Sistema Interligado Nacional (SIN), atribuído ao MCTI: 0,0545 t CO₂/MWh em 2024 e 0,0461 t CO₂/MWh a partir de 2025 no modelo do plano. Este exemplo usa o último valor como referência fixa, não como medição em tempo real.",
     "sinFormula": "3 kW × 730 h × PUE 1,2 = 2.628 kWh; 2.628 kWh × 46,1 g CO₂/kWh ÷ 1.000 ≈ 121 kg CO₂/mês.",
     "sinLimit": "Esta é uma estimativa ilustrativa apenas da eletricidade da rede, separada da tabela interativa de regiões. Não é uma medição de uma região AWS ou de uma instalação de nuvem, uma pegada completa em CO₂e, um ranking de fornecedores nem uma recomendação. Em uma carga real, verifique o consumo da instalação, o fator de emissão aplicável e os requisitos de recuperação antes de decidir.",
-    "sinSource": "MMA PNAR, página 28 do PDF (português)"
+    "sinSource": "MMA PNAR, página 28 do PDF (português)",
+    "meterBoundary": "Exemplo fictício de limite da medição: 3 kW de equipamentos de TI × 730 h × PUE 1,2 = 2628 kWh no limite da instalação. Se os 3 kW já incluem o consumo auxiliar da instalação, como refrigeração, as mesmas 730 h resultam em 2190 kWh; aplicar o PUE novamente contaria esse consumo duas vezes. Confirme o que o medidor inclui e use neste modelo apenas a potência de TI. O mesmo PUE se aplica a todas as regiões listadas, não representa eficiência medida da instalação. Compare separadamente a eletricidade faturada na planilha de energia abaixo; nenhum dado é transferido.",
+    "energyLinkLabel": "Otimizador do consumo de energia: compare kWh mensais e custo faturado"
   },
   "es": {
     "title": "Selector de regiones de nube por emisiones",
@@ -171,7 +175,9 @@
     "sinSourceNote": "El Ministerio de Medio Ambiente y Cambio Climático de Brasil (MMA) recoge en su PNAR un factor medio anual del Sistema Interconectado Nacional (SIN), atribuido al MCTI: 0,0545 t CO₂/MWh en 2024 y 0,0461 t CO₂/MWh a partir de 2025 en el modelo del plan. Este ejemplo utiliza este último valor como referencia fija, no como medición en tiempo real.",
     "sinFormula": "3 kW × 730 h × PUE 1,2 = 2628 kWh; 2628 kWh × 46,1 g CO₂/kWh ÷ 1000 ≈ 121 kg CO₂/mes.",
     "sinLimit": "Es una estimación ilustrativa de la electricidad de la red, independiente de la tabla interactiva de regiones. No es una medición de una región AWS o de una instalación de nube, una huella completa en CO₂e, una clasificación de proveedores ni una recomendación. Para una carga real, compruebe el consumo de la instalación, el factor de emisión aplicable y los requisitos de recuperación antes de decidir.",
-    "sinSource": "MMA PNAR, página 28 del PDF (portugués)"
+    "sinSource": "MMA PNAR, página 28 del PDF (portugués)",
+    "meterBoundary": "Ejemplo ficticio de límite de medición: 3 kW de equipos informáticos × 730 h × PUE 1,2 = 2628 kWh en el límite de la instalación. Si los 3 kW ya incluyen el consumo auxiliar de la instalación, como la refrigeración, las mismas 730 h dan 2190 kWh; aplicar de nuevo el PUE contaría dos veces ese consumo. Confirma qué mide el contador y usa únicamente la potencia informática en este modelo. Se aplica el mismo PUE a todas las regiones, no representa la eficiencia medida de cada instalación. Compara por separado la electricidad facturada en la herramienta de energía de abajo; no se transfieren datos.",
+    "energyLinkLabel": "Optimizador del consumo de energía: compara kWh mensuales y coste facturado"
   },
   "fr": {
     "title": "Sélecteur de régions cloud par émissions",
@@ -229,7 +235,9 @@
     "sinSourceNote": "Le ministère brésilien de l’Environnement et du Changement climatique (MMA) indique dans son PNAR un facteur annuel moyen du réseau national interconnecté (SIN), attribué au MCTI : 0,0545 t CO₂/MWh en 2024 et 0,0461 t CO₂/MWh à partir de 2025 dans le modèle du plan. Cet exemple utilise cette dernière valeur comme référence fixe, et non comme mesure en temps réel.",
     "sinFormula": "3 kW × 730 h × PUE 1,2 = 2 628 kWh ; 2 628 kWh × 46,1 g CO₂/kWh ÷ 1 000 ≈ 121 kg CO₂/mois.",
     "sinLimit": "Cette estimation illustrative ne concerne que l’électricité du réseau et reste distincte du tableau interactif des régions. Il ne s’agit ni d’une mesure d’une région AWS ou d’un site cloud, ni d’une empreinte complète en CO₂e, ni d’un classement des prestataires, ni d’une recommandation. Pour une charge réelle, vérifiez la consommation du site, le facteur d’émission applicable et les exigences de reprise avant de choisir.",
-    "sinSource": "MMA PNAR, page 28 du PDF (en portugais)"
+    "sinSource": "MMA PNAR, page 28 du PDF (en portugais)",
+    "meterBoundary": "Exemple fictif de périmètre de mesure : 3 kW d’équipements informatiques × 730 h × PUE 1,2 = 2628 kWh au périmètre du site. Si les 3 kW incluent déjà les consommations auxiliaires du site, comme le refroidissement, les mêmes 730 h donnent 2190 kWh ; appliquer à nouveau le PUE compterait deux fois ces consommations. Vérifiez ce que mesure le compteur et utilisez uniquement la puissance informatique dans ce modèle. Le même PUE est appliqué à toutes les régions, il ne représente pas l’efficacité mesurée du site. Comparez séparément l’électricité facturée avec l’outil d’énergie ci-dessous ; aucune donnée n’est transférée.",
+    "energyLinkLabel": "Optimiseur de consommation d’énergie : comparer les kWh mensuels et le coût facturé"
   },
   "de": {
     "title": "Cloud-Regionswahl nach Emissionen",
@@ -287,6 +295,8 @@
     "sinSourceNote": "Das brasilianische Ministerium für Umwelt und Klimawandel (MMA) nennt im PNAR einen jährlichen Durchschnittsfaktor des nationalen Verbundnetzes (SIN), der dem MCTI zugeschrieben wird: 0,0545 t CO₂/MWh für 2024 und 0,0461 t CO₂/MWh ab 2025 im Modell des Plans. Dieses Beispiel verwendet den zweiten Wert als feste Referenz und nicht als Echtzeitmessung.",
     "sinFormula": "3 kW × 730 h × PUE 1,2 = 2.628 kWh; 2.628 kWh × 46,1 g CO₂/kWh ÷ 1.000 ≈ 121 kg CO₂/Monat.",
     "sinLimit": "Diese illustrative Schätzung betrifft nur den Netzstrom und ist von der interaktiven Regionentabelle getrennt. Sie ist weder eine Messung einer AWS-Region oder eines Cloud-Standorts noch ein vollständiger CO₂e-Fußabdruck, eine Rangliste von Anbietern oder eine Empfehlung. Prüfen Sie bei einer realen Arbeitslast vor der Auswahl den Stromverbrauch am Standort, den anwendbaren Emissionsfaktor und die Wiederherstellungsanforderungen.",
-    "sinSource": "MMA PNAR, PDF-Seite 28 (Portugiesisch)"
+    "sinSource": "MMA PNAR, PDF-Seite 28 (Portugiesisch)",
+    "meterBoundary": "Fiktives Beispiel zur Messgrenze: 3 kW IT-Leistung × 730 h × PUE 1,2 = 2628 kWh an der Standortgrenze. Sind in den 3 kW bereits Nebenverbräuche des Standorts wie Kühlung enthalten, ergeben dieselben 730 h 2190 kWh. Eine erneute Anwendung des PUE würde diese Verbräuche doppelt erfassen. Prüfen Sie, was der Zähler umfasst, und verwenden Sie in diesem Modell nur die IT-Leistung. Derselbe PUE gilt für alle aufgeführten Regionen und stellt keine gemessene Standorteffizienz dar. Vergleichen Sie den abgerechneten Stromverbrauch separat mit dem Energie-Rechner unten; es werden keine Daten übertragen.",
+    "energyLinkLabel": "Optimierer für den Energieverbrauch: monatliche kWh und abgerechnete Kosten vergleichen"
   }
 }

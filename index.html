@@ -25,12 +25,13 @@
 <h1>🌱 Green Cloud Picker</h1>
 <p class="muted">Compare estimated monthly CO₂ emissions for the same workload across cloud regions. Free tool by <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <label for="kw">Workload power draw (kW), e.g. 10 servers × 0.3 kW ≈ 3</label>
-<input id="kw" type="number" step="0.1" value="3">
+<input id="kw" type="number" step="0.1" value="3" aria-describedby="meter-boundary">
 <label for="h">Hours per month</label>
 <input id="h" type="number" value="730">
 <label for="pue">Data center PUE (power usage effectiveness; typically 1.1–1.6)</label>
-<input id="pue" type="number" step="0.1" value="1.2">
+<input id="pue" type="number" step="0.1" value="1.2" aria-describedby="meter-boundary">
 <p class="muted" id="model-note">This local model estimates CO₂ from electricity only: IT power × hours × PUE × grid factor ÷ 1,000 gives kg CO₂. The table uses fixed illustrative grid factors without a cited year or source; region codes do not represent measured cloud facilities. It is not live data, a full CO₂e footprint or a provider ranking. Verify actual energy and applicable factors before selecting a region.</p>
+<p class="muted" id="meter-boundary">Fictional meter-boundary example: 3 kW of IT equipment × 730 h × PUE 1.2 = 2628 kWh at the facility boundary. If 3 kW already includes facility overhead such as cooling, the same 730 h gives 2190 kWh; applying PUE again would count that overhead twice. Confirm what the meter includes and use IT-only power in this model. The same PUE applies to every listed region, not measured facility efficiency. Compare billed electricity separately using the energy worksheet below; no data are transferred.</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">Compare regions</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">Region</th><th scope="col">Grid intensity (g CO₂/kWh)</th><th scope="col">Monthly CO₂</th></tr></thead>
@@ -48,7 +49,7 @@
 <li><a href="https://ziontechgroup.com/postmortem-generator/">Postmortem Generator</a></li>
 <li><a href="https://ziontechgroup.com/rto-rpo-planner/">RTO/RPO Planner</a></li>
 <li><a href="https://ziontechgroup.com/cloud-cost-estimator/" hreflang="en">Cloud Cost Estimator</a></li>
-<li><a href="https://ziontechgroup.com/energy-usage-optimizer/#energy-title" hreflang="en">Energy Usage Optimizer</a></li>
+<li><a href="https://ziontechgroup.com/energy-usage-optimizer/#energy-title" id="meter-energy-link" lang="en" hreflang="en" aria-describedby="meter-boundary">Energy Usage Optimizer: compare monthly kWh and billed cost</a></li>
 <li><a href="https://edge-ai.ziontechgroup.com">Edge AI Platform</a></li>
 <li><a href="https://quantum.ziontechgroup.com">Quantum Readiness</a></li>
 </ul>

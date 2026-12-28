@@ -25,12 +25,13 @@
 <h1>🌱 Selector de regiones de nube por emisiones</h1>
 <p class="muted">Compara las emisiones mensuales estimadas de CO₂ de la misma carga de trabajo en distintas regiones de nube. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <label for="kw">Potencia de la carga de trabajo (kW), p. ej., 10 servidores × 0,3 kW ≈ 3</label>
-<input id="kw" type="number" step="0.1" value="3">
+<input id="kw" type="number" step="0.1" value="3" aria-describedby="meter-boundary">
 <label for="h">Horas al mes</label>
 <input id="h" type="number" value="730">
 <label for="pue">PUE del centro de datos (eficiencia del uso de la energía; normalmente de 1,1 a 1,6)</label>
-<input id="pue" type="number" step="0.1" value="1.2">
+<input id="pue" type="number" step="0.1" value="1.2" aria-describedby="meter-boundary">
 <p class="muted" id="model-note">Este modelo local estima solo el CO₂ de la electricidad: potencia de TI × horas × PUE × factor de la red ÷ 1000 da kg de CO₂. La tabla utiliza factores de red fijos e ilustrativos, sin año ni fuente citados; los códigos de región no representan mediciones de instalaciones de nube. No son datos en tiempo real, una huella completa en CO₂e ni una clasificación de proveedores. Verifique el consumo real y los factores aplicables antes de elegir una región.</p>
+<p class="muted" id="meter-boundary">Ejemplo ficticio de límite de medición: 3 kW de equipos informáticos × 730 h × PUE 1,2 = 2628 kWh en el límite de la instalación. Si los 3 kW ya incluyen el consumo auxiliar de la instalación, como la refrigeración, las mismas 730 h dan 2190 kWh; aplicar de nuevo el PUE contaría dos veces ese consumo. Confirma qué mide el contador y usa únicamente la potencia informática en este modelo. Se aplica el mismo PUE a todas las regiones, no representa la eficiencia medida de cada instalación. Compara por separado la electricidad facturada en la herramienta de energía de abajo; no se transfieren datos.</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">Comparar regiones</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">Región</th><th scope="col">Intensidad de carbono de la red (g CO₂/kWh)</th><th scope="col">CO₂ mensual</th></tr></thead>
@@ -48,7 +49,7 @@
 <li><a href="https://ziontechgroup.com/postmortem-generator/">Generador de análisis posincidente</a></li>
 <li><a href="https://ziontechgroup.com/rto-rpo-planner/index-es.html#planner-title" hreflang="es">Planificador de RTO/RPO</a></li>
 <li><a href="https://ziontechgroup.com/cloud-cost-estimator/index-es.html#estimator-title" hreflang="es">Estimador de costes en la nube</a></li>
-<li><a href="https://ziontechgroup.com/energy-usage-optimizer/index-es.html#energy-title" hreflang="es">Optimizador del consumo de energía</a></li>
+<li><a href="https://ziontechgroup.com/energy-usage-optimizer/index-es.html#energy-title" id="meter-energy-link" lang="es" hreflang="es" aria-describedby="meter-boundary">Optimizador del consumo de energía: compara kWh mensuales y coste facturado</a></li>
 <li><a href="https://edge-ai.ziontechgroup.com">Plataforma de IA en el borde</a></li>
 <li><a href="https://quantum.ziontechgroup.com">Evaluación de preparación cuántica</a></li>
 </ul>

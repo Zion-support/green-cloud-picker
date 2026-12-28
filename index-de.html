@@ -25,12 +25,13 @@
 <h1>🌱 Cloud-Regionswahl nach Emissionen</h1>
 <p class="muted">Vergleichen Sie die geschätzten monatlichen CO₂-Emissionen derselben Arbeitslast in verschiedenen Cloud-Regionen. Kostenloses Werkzeug von <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <label for="kw">Leistungsaufnahme der Arbeitslast (kW), z. B. 10 Server × 0,3 kW ≈ 3</label>
-<input id="kw" type="number" step="0.1" value="3">
+<input id="kw" type="number" step="0.1" value="3" aria-describedby="meter-boundary">
 <label for="h">Stunden pro Monat</label>
 <input id="h" type="number" value="730">
 <label for="pue">PUE des Rechenzentrums (Verhältnis von Gesamt- zu IT-Stromverbrauch; typisch 1,1–1,6)</label>
-<input id="pue" type="number" step="0.1" value="1.2">
+<input id="pue" type="number" step="0.1" value="1.2" aria-describedby="meter-boundary">
 <p class="muted" id="model-note">Dieses lokale Modell schätzt nur den CO₂-Ausstoß des Stromverbrauchs: IT-Leistung × Stunden × PUE × Netzfaktor ÷ 1.000 ergibt kg CO₂. Die Tabelle verwendet feste illustrative Netzfaktoren ohne angegebenes Jahr oder angegebene Quelle; die Regionscodes sind keine Messwerte von Cloud-Standorten. Es handelt sich weder um Echtzeitdaten noch um einen vollständigen CO₂e-Fußabdruck oder eine Rangliste von Anbietern. Prüfen Sie vor der Regionswahl den tatsächlichen Verbrauch und die anwendbaren Faktoren.</p>
+<p class="muted" id="meter-boundary">Fiktives Beispiel zur Messgrenze: 3 kW IT-Leistung × 730 h × PUE 1,2 = 2628 kWh an der Standortgrenze. Sind in den 3 kW bereits Nebenverbräuche des Standorts wie Kühlung enthalten, ergeben dieselben 730 h 2190 kWh. Eine erneute Anwendung des PUE würde diese Verbräuche doppelt erfassen. Prüfen Sie, was der Zähler umfasst, und verwenden Sie in diesem Modell nur die IT-Leistung. Derselbe PUE gilt für alle aufgeführten Regionen und stellt keine gemessene Standorteffizienz dar. Vergleichen Sie den abgerechneten Stromverbrauch separat mit dem Energie-Rechner unten; es werden keine Daten übertragen.</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">Regionen vergleichen</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">Region</th><th scope="col">CO₂-Intensität des Stromnetzes (g CO₂/kWh)</th><th scope="col">CO₂ pro Monat</th></tr></thead>
@@ -48,7 +49,7 @@
 <li><a href="https://ziontechgroup.com/postmortem-generator/">Generator für Störungsanalysen</a></li>
 <li><a href="https://ziontechgroup.com/rto-rpo-planner/index-de.html#planner-title" hreflang="de">RTO/RPO-Planer</a></li>
 <li><a href="https://ziontechgroup.com/cloud-cost-estimator/index-de.html#estimator-title" hreflang="de">Cloud-Kostenschätzer</a></li>
-<li><a href="https://ziontechgroup.com/energy-usage-optimizer/index-de.html#energy-title" hreflang="de">Optimierer für den Energieverbrauch</a></li>
+<li><a href="https://ziontechgroup.com/energy-usage-optimizer/index-de.html#energy-title" id="meter-energy-link" lang="de" hreflang="de" aria-describedby="meter-boundary">Optimierer für den Energieverbrauch: monatliche kWh und abgerechnete Kosten vergleichen</a></li>
 <li><a href="https://edge-ai.ziontechgroup.com">Plattform für Edge-KI</a></li>
 <li><a href="https://quantum.ziontechgroup.com">Bewertung der Quantenbereitschaft</a></li>
 </ul>

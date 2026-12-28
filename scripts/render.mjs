@@ -59,7 +59,7 @@ export function page(lang) {
     return [
       '<li>' + link(related(hrefs[2+i],lang,'planner-title'),c[key],lang === 'en' ? undefined : lang) + '</li>',
       '<li>' + link(related(estimatorRoot,lang,'estimator-title'),estimatorLabel[lang],lang) + '</li>',
-      '<li>' + link(energyRoot + (lang === 'en' ? '' : file(lang)) + '#energy-title',energyLabel[lang],lang) + '</li>'
+      '<li><a href="' + energyRoot + (lang === 'en' ? '' : file(lang)) + '#energy-title" id="meter-energy-link" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="meter-boundary">' + escape(c.energyLinkLabel) + '</a></li>'
     ];
   }).join('\n');
   const footer = 'quote triage spares dispatch rma agents directory'.split(' ').map((key,i)=>key === 'directory' ? link(directory(lang),c[key],lang) : link(hrefs[12+i],c[key])).join(' · ');
@@ -83,12 +83,13 @@ ${languageNav}
 <h1>🌱 ${t('title')}</h1>
 <p class="muted">${t('description')} ${link(hrefs[1],'Zion Tech Group')}.</p>
 <label for="kw">${t('power')}</label>
-<input id="kw" type="number" step="0.1" value="3">
+<input id="kw" type="number" step="0.1" value="3" aria-describedby="meter-boundary">
 <label for="h">${t('hours')}</label>
 <input id="h" type="number" value="730">
 <label for="pue">${t('pue')}</label>
-<input id="pue" type="number" step="0.1" value="1.2">
+<input id="pue" type="number" step="0.1" value="1.2" aria-describedby="meter-boundary">
 <p class="muted" id="model-note">${t('note')}</p>
+<p class="muted" id="meter-boundary">${t('meterBoundary')}</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">${t('compare')}</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">${t('region')}</th><th scope="col">${t('intensity')}</th><th scope="col">${t('monthly')}</th></tr></thead>
