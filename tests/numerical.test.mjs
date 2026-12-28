@@ -159,3 +159,46 @@ test('Interactive model limits are explicit before comparison in every language'
     assert.match(html,/<button id="compare" type="button" aria-describedby="model-note"/);
   }
 });
+
+const meterContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/#energy-title",
+    "note": "Fictional meter-boundary example: 3 kW of IT equipment × 730 h × PUE 1.2 = 2628 kWh at the facility boundary. If 3 kW already includes facility overhead such as cooling, the same 730 h gives 2190 kWh; applying PUE again would count that overhead twice. Confirm what the meter includes and use IT-only power in this model. The same PUE applies to every listed region, not measured facility efficiency. Compare billed electricity separately using the energy worksheet below; no data are transferred.",
+    "label": "Energy Usage Optimizer: compare monthly kWh and billed cost"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-pt-br.html#energy-title",
+    "note": "Exemplo fictício de limite da medição: 3 kW de equipamentos de TI × 730 h × PUE 1,2 = 2628 kWh no limite da instalação. Se os 3 kW já incluem o consumo auxiliar da instalação, como refrigeração, as mesmas 730 h resultam em 2190 kWh; aplicar o PUE novamente contaria esse consumo duas vezes. Confirme o que o medidor inclui e use neste modelo apenas a potência de TI. O mesmo PUE se aplica a todas as regiões listadas, não representa eficiência medida da instalação. Compare separadamente a eletricidade faturada na planilha de energia abaixo; nenhum dado é transferido.",
+    "label": "Otimizador do consumo de energia: compare kWh mensais e custo faturado"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-es.html#energy-title",
+    "note": "Ejemplo ficticio de límite de medición: 3 kW de equipos informáticos × 730 h × PUE 1,2 = 2628 kWh en el límite de la instalación. Si los 3 kW ya incluyen el consumo auxiliar de la instalación, como la refrigeración, las mismas 730 h dan 2190 kWh; aplicar de nuevo el PUE contaría dos veces ese consumo. Confirma qué mide el contador y usa únicamente la potencia informática en este modelo. Se aplica el mismo PUE a todas las regiones, no representa la eficiencia medida de cada instalación. Compara por separado la electricidad facturada en la herramienta de energía de abajo; no se transfieren datos.",
+    "label": "Optimizador del consumo de energía: compara kWh mensuales y coste facturado"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-fr.html#energy-title",
+    "note": "Exemple fictif de périmètre de mesure : 3 kW d’équipements informatiques × 730 h × PUE 1,2 = 2628 kWh au périmètre du site. Si les 3 kW incluent déjà les consommations auxiliaires du site, comme le refroidissement, les mêmes 730 h donnent 2190 kWh ; appliquer à nouveau le PUE compterait deux fois ces consommations. Vérifiez ce que mesure le compteur et utilisez uniquement la puissance informatique dans ce modèle. Le même PUE est appliqué à toutes les régions, il ne représente pas l’efficacité mesurée du site. Comparez séparément l’électricité facturée avec l’outil d’énergie ci-dessous ; aucune donnée n’est transférée.",
+    "label": "Optimiseur de consommation d’énergie : comparer les kWh mensuels et le coût facturé"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-de.html#energy-title",
+    "note": "Fiktives Beispiel zur Messgrenze: 3 kW IT-Leistung × 730 h × PUE 1,2 = 2628 kWh an der Standortgrenze. Sind in den 3 kW bereits Nebenverbräuche des Standorts wie Kühlung enthalten, ergeben dieselben 730 h 2190 kWh. Eine erneute Anwendung des PUE würde diese Verbräuche doppelt erfassen. Prüfen Sie, was der Zähler umfasst, und verwenden Sie in diesem Modell nur die IT-Leistung. Derselbe PUE gilt für alle aufgeführten Regionen und stellt keine gemessene Standorteffizienz dar. Vergleichen Sie den abgerechneten Stromverbrauch separat mit dem Energie-Rechner unten; es werden keine Daten übertragen.",
+    "label": "Optimierer für den Energieverbrauch: monatliche kWh und abgerechnete Kosten vergleichen"
+  }
+};
+test('meter boundary keeps IT-only vs already-inclusive power distinct, with native energy links',()=>{
+  assert.equal(3*730,2190);
+  assert.equal(3*730*1.2,2628);
+  const rows=(pue)=>compare(3,730,pue).rows;
+  assert.deepEqual([rows(1).at(0).kg,rows(1).at(-1).kg,rows(1.2).at(0).kg,rows(1.2).at(-1).kg],['55','1467','66','1761']);
+  for(const [lang,c] of Object.entries(meterContracts)){
+    const file=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    assert.equal(html.split('<p class="muted" id="meter-boundary">'+c.note+'</p>').length,2,lang);
+    assert.equal(html.split('<a href="'+c.href+'" id="meter-energy-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="meter-boundary">'+c.label+'</a>').length,2,lang);
+    assert.match(html,/<input id="kw"[^>]* aria-describedby="meter-boundary">/);
+    assert.match(html,/<input id="pue"[^>]* aria-describedby="meter-boundary">/);
+    assert.equal((html.match(/<a\b/g)||[]).length,30,lang);
+  }
+});
