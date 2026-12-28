@@ -33,6 +33,33 @@ for (const lang of langs) assets.set(file(lang),'text/html');
 const localFiles = new Map([...assets].map(([f,type]) => [f,{
   type, body:readFileSync(new URL('../'+f,import.meta.url),'utf8'),
 }]));
+const meterContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/#energy-title",
+    "note": "Fictional meter-boundary example: 3 kW of IT equipment × 730 h × PUE 1.2 = 2628 kWh at the facility boundary. If 3 kW already includes facility overhead such as cooling, the same 730 h gives 2190 kWh; applying PUE again would count that overhead twice. Confirm what the meter includes and use IT-only power in this model. The same PUE applies to every listed region, not measured facility efficiency. Compare billed electricity separately using the energy worksheet below; no data are transferred.",
+    "label": "Energy Usage Optimizer: compare monthly kWh and billed cost"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-pt-br.html#energy-title",
+    "note": "Exemplo fictício de limite da medição: 3 kW de equipamentos de TI × 730 h × PUE 1,2 = 2628 kWh no limite da instalação. Se os 3 kW já incluem o consumo auxiliar da instalação, como refrigeração, as mesmas 730 h resultam em 2190 kWh; aplicar o PUE novamente contaria esse consumo duas vezes. Confirme o que o medidor inclui e use neste modelo apenas a potência de TI. O mesmo PUE se aplica a todas as regiões listadas, não representa eficiência medida da instalação. Compare separadamente a eletricidade faturada na planilha de energia abaixo; nenhum dado é transferido.",
+    "label": "Otimizador do consumo de energia: compare kWh mensais e custo faturado"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-es.html#energy-title",
+    "note": "Ejemplo ficticio de límite de medición: 3 kW de equipos informáticos × 730 h × PUE 1,2 = 2628 kWh en el límite de la instalación. Si los 3 kW ya incluyen el consumo auxiliar de la instalación, como la refrigeración, las mismas 730 h dan 2190 kWh; aplicar de nuevo el PUE contaría dos veces ese consumo. Confirma qué mide el contador y usa únicamente la potencia informática en este modelo. Se aplica el mismo PUE a todas las regiones, no representa la eficiencia medida de cada instalación. Compara por separado la electricidad facturada en la herramienta de energía de abajo; no se transfieren datos.",
+    "label": "Optimizador del consumo de energía: compara kWh mensuales y coste facturado"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-fr.html#energy-title",
+    "note": "Exemple fictif de périmètre de mesure : 3 kW d’équipements informatiques × 730 h × PUE 1,2 = 2628 kWh au périmètre du site. Si les 3 kW incluent déjà les consommations auxiliaires du site, comme le refroidissement, les mêmes 730 h donnent 2190 kWh ; appliquer à nouveau le PUE compterait deux fois ces consommations. Vérifiez ce que mesure le compteur et utilisez uniquement la puissance informatique dans ce modèle. Le même PUE est appliqué à toutes les régions, il ne représente pas l’efficacité mesurée du site. Comparez séparément l’électricité facturée avec l’outil d’énergie ci-dessous ; aucune donnée n’est transférée.",
+    "label": "Optimiseur de consommation d’énergie : comparer les kWh mensuels et le coût facturé"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/energy-usage-optimizer/index-de.html#energy-title",
+    "note": "Fiktives Beispiel zur Messgrenze: 3 kW IT-Leistung × 730 h × PUE 1,2 = 2628 kWh an der Standortgrenze. Sind in den 3 kW bereits Nebenverbräuche des Standorts wie Kühlung enthalten, ergeben dieselben 730 h 2190 kWh. Eine erneute Anwendung des PUE würde diese Verbräuche doppelt erfassen. Prüfen Sie, was der Zähler umfasst, und verwenden Sie in diesem Modell nur die IT-Leistung. Derselbe PUE gilt für alle aufgeführten Regionen und stellt keine gemessene Standorteffizienz dar. Vergleichen Sie den abgerechneten Stromverbrauch separat mit dem Energie-Rechner unten; es werden keine Daten übertragen.",
+    "label": "Optimierer für den Energieverbrauch: monatliche kWh und abgerechnete Kosten vergleichen"
+  }
+};
 const widths = [360,1280];
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox']});
 try {
@@ -102,6 +129,14 @@ try {
       assert.equal(await page.locator('#table-result').isVisible(),false);
       assert.equal(await page.locator('#model-note').isVisible(),true);
       assert.equal(await page.locator('#model-note').innerText(),c.note);
+      const meter=meterContracts[lang];
+      assert.equal(await page.locator('#meter-boundary').innerText(),meter.note);
+      assert.equal(await page.locator('#kw').getAttribute('aria-describedby'),'meter-boundary');
+      assert.equal(await page.locator('#pue').getAttribute('aria-describedby'),'meter-boundary');
+      assert.equal(await page.locator('#meter-energy-link').innerText(),meter.label);
+      assert.equal(await page.locator('#meter-energy-link').getAttribute('href'),meter.href);
+      assert.equal(await page.locator('#meter-energy-link').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#meter-energy-link').getAttribute('aria-describedby'),'meter-boundary');
       assert.equal(await page.locator('#compare').getAttribute('aria-describedby'),'model-note');
       assert.equal(await page.locator('form').count(),0);
       // Focus the labeled PUE field, then reach the adjacent comparison control by Tab.
@@ -119,6 +154,11 @@ try {
       assert.equal(await rows.count(),11);
       assert.match(await rows.first().innerText(), /eu-north-1\s+25\s+66 kg/);
       assert.match(await rows.last().innerText(), /ap-south-1\s+670\s+1761 kg/);
+      await page.locator('#pue').fill('1');
+      await page.getByRole('button',{name:c.compare}).press('Enter');
+      assert.match(await rows.first().innerText(), /eu-north-1\s+25\s+55 kg/);
+      assert.match(await rows.last().innerText(), /ap-south-1\s+670\s+1467 kg/);
+      console.log('ok',lang,width,'meter boundary 2190 vs 2628 kWh numeric example');
       await page.locator('#kw').fill('5.5');
       await page.locator('#h').fill('100');
       await page.locator('#pue').fill('1.4');
