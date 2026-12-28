@@ -10,6 +10,8 @@ Compare the estimated monthly carbon dioxide emissions of the same workload acro
 
 The model multiplies workload power (kW), hours per month, and data center PUE to estimate monthly energy use. It applies each region’s fixed grid factor in g CO₂/kWh and displays whole kg CO₂ per month. The default example (3 kW, 730 hours, 1.2 PUE) spans 66–1,761 kg across the examples, with a 1,695 kg difference.
 
+Free online Discovery: [English](https://ziontechgroup.com/en/discovery/#dq) · [Português (Brasil)](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq). The planner does not transfer calculator inputs to Discovery.
+
 ## Related tools
 - [Zion AI Energy Sentinel](https://ziontechgroup.com/zion-ai-energy-sentinel/)
 - [Energy Usage Optimizer](https://ziontechgroup.com/energy-usage-optimizer/)

@@ -84,3 +84,16 @@ test('Separate static Brazilian SIN example: fixed source, annual factors, arith
     assert.ok(html.indexOf('id="region-recovery-example"')<html.indexOf('id="brazil-sin-example"'),file);
   }
 });
+
+
+test('free native Discovery questionnaire and README preserve all five locale routes', () => {
+  const expected = {en:['index.html','en'], 'pt-BR':['index-pt-br.html','pt'], es:['index-es.html','es'], fr:['index-fr.html','fr'], de:['index-de.html','de']};
+  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  for(const [lang,[file,dir]] of Object.entries(expected)) {
+    const href='https://ziontechgroup.com/'+dir+'/discovery/#dq';
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const footer=html.split('<footer class="app-footer">')[1].split('</footer>')[0];
+    assert.equal(footer.split('<a href="'+href+'" hreflang="'+lang+'">').length,2,lang);
+    assert.ok(readme.includes(href),lang);
+  }
+});
