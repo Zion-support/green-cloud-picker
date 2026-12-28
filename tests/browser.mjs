@@ -100,6 +100,10 @@ try {
       assert.deepEqual(await page.getByRole('spinbutton').evaluateAll(nodes=>nodes.map(e=>e.value)),['3','730','1.2']);
       for (const label of [c.power,c.hours,c.pue]) assert.equal(await page.getByRole('spinbutton',{name:label,exact:true}).count(),1);
       assert.equal(await page.locator('#table-result').isVisible(),false);
+      assert.equal(await page.locator('#model-note').isVisible(),true);
+      assert.equal(await page.locator('#model-note').innerText(),c.note);
+      assert.equal(await page.locator('#compare').getAttribute('aria-describedby'),'model-note');
+      assert.equal(await page.locator('form').count(),0);
       // Focus the labeled PUE field, then reach the adjacent comparison control by Tab.
       await page.getByRole('spinbutton',{name:c.pue,exact:true}).focus();
       await page.keyboard.press('Tab');
