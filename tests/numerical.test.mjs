@@ -97,3 +97,65 @@ test('free native Discovery questionnaire and README preserve all five locale ro
     assert.ok(readme.includes(href),lang);
   }
 });
+
+
+test('Interactive model limits are explicit before comparison in every language', () => {
+  const fragments = {
+  "en": [
+    "electricity only",
+    "without a cited year or source",
+    "not represent measured cloud facilities",
+    "not live data",
+    "full CO₂e footprint",
+    "provider ranking",
+    "Verify actual energy"
+  ],
+  "pt-BR": [
+    "apenas o CO₂ da eletricidade",
+    "sem ano ou fonte citados",
+    "não representam medições de instalações de nuvem",
+    "Não são dados em tempo real",
+    "pegada completa em CO₂e",
+    "ranking de fornecedores",
+    "Verifique o consumo real"
+  ],
+  "es": [
+    "solo el CO₂ de la electricidad",
+    "sin año ni fuente citados",
+    "no representan mediciones de instalaciones de nube",
+    "No son datos en tiempo real",
+    "huella completa en CO₂e",
+    "clasificación de proveedores",
+    "Verifique el consumo real"
+  ],
+  "fr": [
+    "uniquement le CO₂ lié à l’électricité",
+    "sans année ni source citées",
+    "ne représentent pas des mesures de sites cloud",
+    "ni de données en temps réel",
+    "empreinte complète en CO₂e",
+    "classement des prestataires",
+    "Vérifiez la consommation réelle"
+  ],
+  "de": [
+    "nur den CO₂-Ausstoß des Stromverbrauchs",
+    "ohne angegebenes Jahr oder angegebene Quelle",
+    "keine Messwerte von Cloud-Standorten",
+    "weder um Echtzeitdaten",
+    "vollständigen CO₂e-Fußabdruck",
+    "Rangliste von Anbietern",
+    "tatsächlichen Verbrauch"
+  ]
+};
+  for(const [lang,words] of Object.entries(fragments)) {
+    const file=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const matches=[...html.matchAll(/<p class="muted" id="model-note">([^<]+)<\/p>/g)];
+    assert.equal(matches.length,1,lang);
+    const note=matches[0][1];
+    for(const word of words) assert.ok(note.includes(word),lang+': '+word);
+    assert.ok(note.includes('×')&&note.includes('PUE')&&note.includes('÷')&&note.includes('kg'),lang);
+    assert.ok(html.indexOf('id="model-note"')<html.indexOf('id="compare"'),lang);
+    assert.match(html,/<button id="compare" type="button" aria-describedby="model-note"/);
+  }
+});

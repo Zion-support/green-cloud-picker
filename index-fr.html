@@ -30,7 +30,7 @@
 <input id="h" type="number" value="730">
 <label for="pue">PUE du centre de données (efficacité énergétique ; généralement de 1,1 à 1,6)</label>
 <input id="pue" type="number" step="0.1" value="1.2">
-<p class="muted" id="model-note">Les facteurs d’émission du réseau sont des moyennes annuelles fixes et approximatives, données à titre indicatif, sans mesures exactes ni données en temps réel.</p>
+<p class="muted" id="model-note">Ce modèle local estime uniquement le CO₂ lié à l’électricité : puissance informatique × heures × PUE × facteur du réseau ÷ 1 000 donne des kg de CO₂. Le tableau utilise des facteurs du réseau fixes et illustratifs, sans année ni source citées ; les codes de région ne représentent pas des mesures de sites cloud. Il ne s’agit ni de données en temps réel, ni d’une empreinte complète en CO₂e, ni d’un classement des prestataires. Vérifiez la consommation réelle et les facteurs applicables avant de choisir une région.</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">Comparer les régions</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">Région</th><th scope="col">Intensité carbone du réseau (g CO₂/kWh)</th><th scope="col">CO₂ mensuel</th></tr></thead>

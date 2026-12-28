@@ -30,7 +30,7 @@
 <input id="h" type="number" value="730">
 <label for="pue">Data center PUE (power usage effectiveness; typically 1.1–1.6)</label>
 <input id="pue" type="number" step="0.1" value="1.2">
-<p class="muted" id="model-note">Example grid factors are fixed approximate annual averages, not live data or exact emissions measurements.</p>
+<p class="muted" id="model-note">This local model estimates CO₂ from electricity only: IT power × hours × PUE × grid factor ÷ 1,000 gives kg CO₂. The table uses fixed illustrative grid factors without a cited year or source; region codes do not represent measured cloud facilities. It is not live data, a full CO₂e footprint or a provider ranking. Verify actual energy and applicable factors before selecting a region.</p>
 <button id="compare" type="button" aria-describedby="model-note" aria-controls="table-result summary">Compare regions</button>
 <div class="table-scroll" id="table-result" hidden>
 <table><thead><tr><th scope="col">Region</th><th scope="col">Grid intensity (g CO₂/kWh)</th><th scope="col">Monthly CO₂</th></tr></thead>

@@ -1,6 +1,6 @@
 # Green Cloud Picker
 
-Compare the estimated monthly carbon dioxide emissions of the same workload across the example cloud regions. The illustrative grid-intensity factors are fixed approximate annual averages, not live grid data or exact measurements. The calculator runs locally in the browser.
+Compare the estimated monthly carbon dioxide emissions from electricity for the same workload across example grid regions. The fixed illustrative grid-intensity factors have no cited year or source in the interactive table; region codes are not measured cloud facilities. This is not live data, a full CO₂e footprint or a provider ranking. The calculator runs locally in the browser. Verify actual energy and applicable factors before selecting a region.
 
 - [English](https://ziontechgroup.com/green-cloud-picker/)
 - [Português (Brasil)](https://ziontechgroup.com/green-cloud-picker/index-pt-br.html)
